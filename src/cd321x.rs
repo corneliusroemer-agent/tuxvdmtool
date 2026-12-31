@@ -242,7 +242,8 @@ impl Device {
     pub(crate) fn disconnect(&mut self) -> Result<()> {
         let data: [u8; 1] = [3];
         self.exec_cmd(b"DISC", &data)?;
-        if self.get_mode()? != TpsMode::Dbma {
+        // the detach itself moves the controller from DBMa to DISC
+        if !matches!(self.get_mode()?, TpsMode::Dbma | TpsMode::Disc) {
             return Err(Error::TypecController);
         }
         Ok(())
