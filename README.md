@@ -2,6 +2,8 @@
 
 This tool lets you get a serial console on an Apple Silicon device and reboot it remotely, using only another Apple Silicon device running Linux and a standard Type C cable.
 
+It can also simulate unplugging and replugging a device on one of the local Type C ports, which needs no second computer and no special cable. See [below](#bringing-back-a-usb-device-that-dropped-off-the-bus).
+
 ## Copyright
 
 This is based on [macvdmtool](https://github.com/AsahiLinux/macvdmtool) without replicating portions of [ThunderboltPatcher](https://github.com/osy/ThunderboltPatcher) and licensed under Apache-2.0.
@@ -59,7 +61,7 @@ For typical development, the command you want to use is `tuxvdmtool reboot seria
 
 ## Bringing back a USB device that dropped off the bus
 
-`disconnect` makes a Type C port on the local machine behave as if the cable had been pulled and plugged in again. This recovers a device, for example an external SSD, that no longer appears in `lsusb` although it is still plugged in. No second computer is involved.
+`disconnect` makes a Type C port on the local machine behave as if the cable had been pulled and plugged in again. This recovers a device, for example an external SSD, that no longer appears in `lsusb` although it is still plugged in.
 
 First find the controller of the port. Each Type C port has its own address:
 
